@@ -1,0 +1,20 @@
+"""Small working deck: python example.py <output folder>. Demo numbers only (simulated)."""
+import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).parent)); from deck import *; import figstyle as fs, numpy as np
+O=Path(sys.argv[1]); O.mkdir(parents=True,exist_ok=True); r=np.random.default_rng(0); t=np.linspace(0,10,400); f,a=fs.plt.subplots(1,3,figsize=(12.4,4.6))
+for k,c in enumerate((fs.B,fs.OR,fs.GR)): a[0].plot(t,np.sin(t+k*.4)+r.normal(0,.05,400),color=c,lw=1,label=f'Day {k+1}'); x=r.normal(k,1,60); a[1].plot(x,2*x+r.normal(0,.6,60),'.',color=c); a[2].hist(x,12,color=c,alpha=.5)
+a[0].set(title='(a) Signal (simulated)',xlabel='Time (s)',ylabel='Amplitude (V)'); a[0].legend(); a[1].set(title='(b) Relation (simulated)',xlabel='Sensor A (V)',ylabel='Sensor B (ms)'); a[2].set(title='(c) Distribution (simulated)',xlabel='Value',ylabel='Count'); fs.out(f,O/'demo.png')
+d=Deck('예시'); d.cover(['웨이퍼 이송 로봇의','예시 발표 제목'],'Example Title in English',['한국공학대학교 AML 연구실','이름','날짜'],'Greeting.','안녕하십니까. 저는 한국공학대학교 AML 연구실의 이름입니다. 오늘은 예시 발표를 소개해 드리겠습니다.')
+d.contents(['Background','Objectives','Experiment\n& Data','Results','Future Plan\n& Conclusion'],'Order of the talk.','오늘 발표 순서입니다. 배경, 목표, 실험, 결과, 결론 순서로 말씀드리겠습니다.')
+d.new('01','Background','Data Acquisition System','How the data is recorded.','이 그림은 데이터 수집 과정을 보여줍니다. 빨간색으로 표시한 것이 시험 대상인 로봇입니다.',True)
+d.box(40,120,880,150,None,'hd',lw=1.25,dash='dash'); d.text('데이터 수집',50,126,120,18,13,'gy',True)
+for i,(t,c) in enumerate((('이송 로봇','C00000'),('센서','7A1F6E'),('데이터 수집 장치','7A1F6E'),('PC','7A1F6E'))):
+    d.box(80+i*210,175,150,48,c,'bk',t,14,'wh')
+    if i<3: d.ln(230+i*210,199,290+i*210,199)
+d.cap('Overall data acquisition system (example)',33,278,894); d.ul(['로봇의 신호를 !!센서!!로 측정함','로봇 상태를 **빠르게 확인하는 방법**이 필요함'],60,320,800,80,16,12)
+d.new('02','Objectives','연구 목표와 진행 순서','Goals and work flow.','연구 목표는 세 가지입니다. 아래 그림은 진행 순서입니다.',True); d.goals([('데이터 신뢰성 확인','정상 데이터의 반복성 확인'),('관계 분석','두 센서의 신호 비교'),('시험 계획','다음 시험 설계')]); d.chain(['데이터 수집\n(3일)','신뢰성 확인','비교','시험 계획'],376); d.cap('Overall procedure of this study',33,444,894)
+d.new('03','Results','Signal, relation and distribution','Demo figure.','이 그림은 결과를 보여줍니다. 가로축은 시간이고 세로축은 신호의 크기입니다. 색은 날짜를 뜻합니다.',True); x,y,w,h=d.fig(O/'demo.png','Demo figure (simulated)',h=310); d.out(x+w*.34,y,w*.32,h); d.ul(['세 날짜가 비슷하게 움직임','!!모의 데이터임!!'],60,436,850,50,13.5,4)
+d.new('03','Results','Summary table','Demo table.','이 표는 결과를 정리한 것입니다. 파란색 줄이 추천하는 방법입니다.'); d.tab(120,106,720,[('방법',2),('오차 (예시)',1),('판단',2)],[['방법 A','1.0','추천'],['방법 B','2.0','비교용']],rh=32,size=13,best=0); d.cap('Comparison (demo numbers)',33,206,894)
+d.new('04','Limitations','현재 결과의 한계','Limits and solutions.','현재 결과의 한계와 해결 방법입니다.'); d.stairs([('① 날짜가 적음','시험을 추가함'),('② 고장 데이터가 없음','모사 시험을 진행함')])
+d.new('05','Conclusion','Future Plan','Road map.','마지막으로 연구 계획입니다. 현재, 단기, 중기, 장기로 나누었습니다.',True); d.timeline([('현재 성과',['정상 기준 만들기']),('단기 목표',['추가 시험','비교']),('중기 목표',['고장 모사']),('장기 비전',['현장 적용'])],y=280); d.cap('Research road map',33,400,894)
+d.end('한국공학대학교 AML 연구실  이름','Thanks.','이상으로 발표를 마치겠습니다. 감사합니다.')
+d.save(O/'example.pptx',readings=[('r = 0.90','상관계수 영점 구'),('T²','티 제곱'),('mV','밀리볼트')],qa=[('데이터는 며칠입니까?','3일입니다. 추가 시험이 필요합니다.')],title='발표 대본: 예시',who='한국공학대학교 AML 연구실  이름')

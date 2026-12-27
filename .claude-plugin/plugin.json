@@ -1,0 +1,7 @@
+{
+  "name": "aml-ppt",
+  "version": "1.0.0",
+  "description": "AML lab style PowerPoint with a full speaking script in the notes and in Word",
+  "author": { "name": "AML, Tech University of Korea" },
+  "repository": "https://github.com/sojan12780/AML_PPT_SKILL"
+}
