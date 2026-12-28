@@ -1,5 +1,7 @@
 # deck.py reference (points, slide 960 x 540)
 
+These calls work the same in `Deck2` (version 2). For editable charts, equations and drawings see `native.md`.
+
 Content area: x 33-927, y 98-495. Bottom-left logo starts at y 506, bottom-right slash covers x 796-847 from y 508.
 
 ```python

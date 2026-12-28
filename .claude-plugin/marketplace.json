@@ -3,6 +3,6 @@
   "description": "PowerPoint skill of the AML lab",
   "owner": { "name": "AML, Tech University of Korea" },
   "plugins": [
-    { "name": "aml-ppt", "source": "./", "description": "AML lab style PowerPoint with a full speaking script in the notes and in Word" }
+    { "name": "aml-ppt", "source": "./", "description": "AML lab style PowerPoint with editable charts, equations and drawings, and a full speaking script in the notes and in Word" }
   ]
 }
